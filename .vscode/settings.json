@@ -1,7 +1,0 @@
-{
-  "code-runner.cwd": "/Users/tobyholder/Documents/School/CI505-Haskell/Assignment",
-  "code-runner.executorMap": {
-    "haskell": "cabal run"
-  },
-  "code-runner.runInTerminal": true
-}
