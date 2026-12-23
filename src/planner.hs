@@ -20,8 +20,15 @@ formatTask :: Task -> String
 formatTask t = 
     "[" ++ show (taskId t) ++ "] "
     ++ taskTitle t
+    ++ " (" ++ show (taskStatus t) ++ ") \n"
     ++ taskDescription t
-    ++ " (" ++ show (taskStatus t) ++ ")"
+
+removeTask :: Int -> [Task] -> [Task]
+removeTask _ [] = []
+removeTask targetId (t:ts)
+    | taskId t == targetId = ts
+    | otherwise = t : removeTask targetId ts
+
 
 displayTasks :: [Task] -> IO()
 displayTasks [] = putStrLn "No tasks added yet."
@@ -47,12 +54,18 @@ plannerLoop tasks = do
             plannerLoop ((Task nextId title desc ToDo) : tasks) -- add to the start of tasks and re run loop
 
         "remove" -> do
-            putStrLn "Removing Task"
+            putStr "Enter Id of task to remove: "
+            input <- getLine
+            let targetId = read input :: Int
+            plannerLoop (removeTask targetId tasks)
+
         "view" -> do
             displayTasks tasks
             plannerLoop tasks
+
         "edit" -> do
             putStrLn "Editing Task"
+            
         "quit" -> do
             putStrLn "Exiting and saving"
 
