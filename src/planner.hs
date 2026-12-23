@@ -4,7 +4,7 @@ module Planner
     , plannerLoop
     ) where
 
-        
+
 data Status = ToDo | Completed
     deriving (Show, Eq)
 
@@ -14,6 +14,21 @@ data Task = Task {
     , taskDescription :: String
     , taskStatus :: Status
 } deriving (Show, Eq)
+
+
+formatTask :: Task -> String
+formatTask t = 
+    "[" ++ show (taskId t) ++ "] "
+    ++ taskTitle t
+    ++ taskDescription t
+    ++ " (" ++ show (taskStatus t) ++ ")"
+
+displayTasks :: [Task] -> IO()
+displayTasks [] = putStrLn "No tasks added yet."
+displayTasks [t] = putStrLn (formatTask t) -- one task left so no need to recall
+displayTasks (t:ts) = do
+    putStrLn (formatTask t) -- pritns the formated task
+    displayTasks ts  -- recursively prints the rest of the list
 
 plannerLoop :: [Task] -> IO()
 plannerLoop tasks = do
@@ -34,12 +49,13 @@ plannerLoop tasks = do
         "remove" -> do
             putStrLn "Removing Task"
         "view" -> do
-            putStrLn "Displaying Tasks"
+            displayTasks tasks
+            plannerLoop tasks
         "edit" -> do
             putStrLn "Editing Task"
         "quit" -> do
             putStrLn "Exiting and saving"
 
-        _ -> do
+        _ -> do   -- For any other input / invalid commands
             putStrLn "Invalid command try again"
             plannerLoop tasks
